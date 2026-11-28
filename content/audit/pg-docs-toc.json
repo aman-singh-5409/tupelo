@@ -1,0 +1,432 @@
+{
+ "source": "https://www.postgresql.org/docs/current/index.html",
+ "docVersion": "PostgreSQL 19 documentation (current at fetch time)",
+ "fetched": "2026-11-28",
+ "chapters": [
+  {
+   "part": "I. Tutorial",
+   "href": "tutorial-start.html",
+   "title": "1. Getting Started"
+  },
+  {
+   "part": "I. Tutorial",
+   "href": "tutorial-sql.html",
+   "title": "2. The SQL Language"
+  },
+  {
+   "part": "I. Tutorial",
+   "href": "tutorial-advanced.html",
+   "title": "3. Advanced Features"
+  },
+  {
+   "part": "II. The SQL Language",
+   "href": "sql-syntax.html",
+   "title": "4. SQL Syntax"
+  },
+  {
+   "part": "II. The SQL Language",
+   "href": "ddl.html",
+   "title": "5. Data Definition"
+  },
+  {
+   "part": "II. The SQL Language",
+   "href": "dml.html",
+   "title": "6. Data Manipulation"
+  },
+  {
+   "part": "II. The SQL Language",
+   "href": "queries.html",
+   "title": "7. Queries"
+  },
+  {
+   "part": "II. The SQL Language",
+   "href": "datatype.html",
+   "title": "8. Data Types"
+  },
+  {
+   "part": "II. The SQL Language",
+   "href": "functions.html",
+   "title": "9. Functions and Operators"
+  },
+  {
+   "part": "II. The SQL Language",
+   "href": "typeconv.html",
+   "title": "10. Type Conversion"
+  },
+  {
+   "part": "II. The SQL Language",
+   "href": "indexes.html",
+   "title": "11. Indexes"
+  },
+  {
+   "part": "II. The SQL Language",
+   "href": "textsearch.html",
+   "title": "12. Full Text Search"
+  },
+  {
+   "part": "II. The SQL Language",
+   "href": "mvcc.html",
+   "title": "13. Concurrency Control"
+  },
+  {
+   "part": "II. The SQL Language",
+   "href": "performance-tips.html",
+   "title": "14. Performance Tips"
+  },
+  {
+   "part": "II. The SQL Language",
+   "href": "parallel-query.html",
+   "title": "15. Parallel Query"
+  },
+  {
+   "part": "III. Server Administration",
+   "href": "install-binaries.html",
+   "title": "16. Installation from Binaries"
+  },
+  {
+   "part": "III. Server Administration",
+   "href": "installation.html",
+   "title": "17. Installation from Source Code"
+  },
+  {
+   "part": "III. Server Administration",
+   "href": "runtime.html",
+   "title": "18. Server Setup and Operation"
+  },
+  {
+   "part": "III. Server Administration",
+   "href": "runtime-config.html",
+   "title": "19. Server Configuration"
+  },
+  {
+   "part": "III. Server Administration",
+   "href": "client-authentication.html",
+   "title": "20. Client Authentication"
+  },
+  {
+   "part": "III. Server Administration",
+   "href": "user-manag.html",
+   "title": "21. Database Roles"
+  },
+  {
+   "part": "III. Server Administration",
+   "href": "managing-databases.html",
+   "title": "22. Managing Databases"
+  },
+  {
+   "part": "III. Server Administration",
+   "href": "charset.html",
+   "title": "23. Localization"
+  },
+  {
+   "part": "III. Server Administration",
+   "href": "maintenance.html",
+   "title": "24. Routine Database Maintenance Tasks"
+  },
+  {
+   "part": "III. Server Administration",
+   "href": "backup.html",
+   "title": "25. Backup and Restore"
+  },
+  {
+   "part": "III. Server Administration",
+   "href": "high-availability.html",
+   "title": "26. High Availability, Load Balancing, and Replication"
+  },
+  {
+   "part": "III. Server Administration",
+   "href": "monitoring.html",
+   "title": "27. Monitoring Database Activity"
+  },
+  {
+   "part": "III. Server Administration",
+   "href": "wal.html",
+   "title": "28. Reliability and the Write-Ahead Log"
+  },
+  {
+   "part": "III. Server Administration",
+   "href": "logical-replication.html",
+   "title": "29. Logical Replication"
+  },
+  {
+   "part": "III. Server Administration",
+   "href": "jit.html",
+   "title": "30. Just-in-Time Compilation (JIT)"
+  },
+  {
+   "part": "III. Server Administration",
+   "href": "regress.html",
+   "title": "31. Regression Tests"
+  },
+  {
+   "part": "IV. Client Interfaces",
+   "href": "libpq.html",
+   "title": "32. libpq — C Library"
+  },
+  {
+   "part": "IV. Client Interfaces",
+   "href": "largeobjects.html",
+   "title": "33. Large Objects"
+  },
+  {
+   "part": "IV. Client Interfaces",
+   "href": "ecpg.html",
+   "title": "34. ECPG — Embedded SQL in C"
+  },
+  {
+   "part": "IV. Client Interfaces",
+   "href": "information-schema.html",
+   "title": "35. The Information Schema"
+  },
+  {
+   "part": "V. Server Programming",
+   "href": "extend.html",
+   "title": "36. Extending SQL"
+  },
+  {
+   "part": "V. Server Programming",
+   "href": "triggers.html",
+   "title": "37. Triggers"
+  },
+  {
+   "part": "V. Server Programming",
+   "href": "event-triggers.html",
+   "title": "38. Event Triggers"
+  },
+  {
+   "part": "V. Server Programming",
+   "href": "rules.html",
+   "title": "39. The Rule System"
+  },
+  {
+   "part": "V. Server Programming",
+   "href": "xplang.html",
+   "title": "40. Procedural Languages"
+  },
+  {
+   "part": "V. Server Programming",
+   "href": "plpgsql.html",
+   "title": "41. PL/pgSQL — SQL Procedural Language"
+  },
+  {
+   "part": "V. Server Programming",
+   "href": "pltcl.html",
+   "title": "42. PL/Tcl — Tcl Procedural Language"
+  },
+  {
+   "part": "V. Server Programming",
+   "href": "plperl.html",
+   "title": "43. PL/Perl — Perl Procedural Language"
+  },
+  {
+   "part": "V. Server Programming",
+   "href": "plpython.html",
+   "title": "44. PL/Python — Python Procedural Language"
+  },
+  {
+   "part": "V. Server Programming",
+   "href": "spi.html",
+   "title": "45. Server Programming Interface"
+  },
+  {
+   "part": "V. Server Programming",
+   "href": "bgworker.html",
+   "title": "46. Background Worker Processes"
+  },
+  {
+   "part": "V. Server Programming",
+   "href": "logicaldecoding.html",
+   "title": "47. Logical Decoding"
+  },
+  {
+   "part": "V. Server Programming",
+   "href": "replication-origins.html",
+   "title": "48. Replication Progress Tracking"
+  },
+  {
+   "part": "V. Server Programming",
+   "href": "archive-modules.html",
+   "title": "49. Archive Modules"
+  },
+  {
+   "part": "V. Server Programming",
+   "href": "oauth-validators.html",
+   "title": "50. OAuth Validator Modules"
+  },
+  {
+   "part": "VII. Internals",
+   "href": "overview.html",
+   "title": "51. Overview of PostgreSQL Internals"
+  },
+  {
+   "part": "VII. Internals",
+   "href": "catalogs.html",
+   "title": "52. System Catalogs"
+  },
+  {
+   "part": "VII. Internals",
+   "href": "views.html",
+   "title": "53. System Views"
+  },
+  {
+   "part": "VII. Internals",
+   "href": "protocol.html",
+   "title": "54. Frontend/Backend Protocol"
+  },
+  {
+   "part": "VII. Internals",
+   "href": "source.html",
+   "title": "55. PostgreSQL Coding Conventions"
+  },
+  {
+   "part": "VII. Internals",
+   "href": "nls.html",
+   "title": "56. Native Language Support"
+  },
+  {
+   "part": "VII. Internals",
+   "href": "plhandler.html",
+   "title": "57. Writing a Procedural Language Handler"
+  },
+  {
+   "part": "VII. Internals",
+   "href": "fdwhandler.html",
+   "title": "58. Writing a Foreign Data Wrapper"
+  },
+  {
+   "part": "VII. Internals",
+   "href": "tablesample-method.html",
+   "title": "59. Writing a Table Sampling Method"
+  },
+  {
+   "part": "VII. Internals",
+   "href": "custom-scan.html",
+   "title": "60. Writing a Custom Scan Provider"
+  },
+  {
+   "part": "VII. Internals",
+   "href": "geqo.html",
+   "title": "61. Genetic Query Optimizer"
+  },
+  {
+   "part": "VII. Internals",
+   "href": "tableam.html",
+   "title": "62. Table Access Method Interface Definition"
+  },
+  {
+   "part": "VII. Internals",
+   "href": "indexam.html",
+   "title": "63. Index Access Method Interface Definition"
+  },
+  {
+   "part": "VII. Internals",
+   "href": "wal-for-extensions.html",
+   "title": "64. Write Ahead Logging for Extensions"
+  },
+  {
+   "part": "VII. Internals",
+   "href": "indextypes.html",
+   "title": "65. Built-in Index Access Methods"
+  },
+  {
+   "part": "VII. Internals",
+   "href": "storage.html",
+   "title": "66. Database Physical Storage"
+  },
+  {
+   "part": "VII. Internals",
+   "href": "transactions.html",
+   "title": "67. Transaction Processing"
+  },
+  {
+   "part": "VII. Internals",
+   "href": "bki.html",
+   "title": "68. System Catalog Declarations and Initial Contents"
+  },
+  {
+   "part": "VII. Internals",
+   "href": "planner-stats-details.html",
+   "title": "69. How the Planner Uses Statistics"
+  },
+  {
+   "part": "VII. Internals",
+   "href": "backup-manifest-format.html",
+   "title": "70. Backup Manifest Format"
+  },
+  {
+   "part": "VIII. Appendixes",
+   "href": "errcodes-appendix.html",
+   "title": "A. PostgreSQL Error Codes"
+  },
+  {
+   "part": "VIII. Appendixes",
+   "href": "datetime-appendix.html",
+   "title": "B. Date/Time Support"
+  },
+  {
+   "part": "VIII. Appendixes",
+   "href": "sql-keywords-appendix.html",
+   "title": "C. SQL Key Words"
+  },
+  {
+   "part": "VIII. Appendixes",
+   "href": "features.html",
+   "title": "D. SQL Conformance"
+  },
+  {
+   "part": "VIII. Appendixes",
+   "href": "release.html",
+   "title": "E. Release Notes"
+  },
+  {
+   "part": "VIII. Appendixes",
+   "href": "contrib.html",
+   "title": "F. Additional Supplied Modules and Extensions"
+  },
+  {
+   "part": "VIII. Appendixes",
+   "href": "contrib-prog.html",
+   "title": "G. Additional Supplied Programs"
+  },
+  {
+   "part": "VIII. Appendixes",
+   "href": "external-projects.html",
+   "title": "H. External Projects"
+  },
+  {
+   "part": "VIII. Appendixes",
+   "href": "sourcerepo.html",
+   "title": "I. The Source Code Repository"
+  },
+  {
+   "part": "VIII. Appendixes",
+   "href": "docguide.html",
+   "title": "J. Documentation"
+  },
+  {
+   "part": "VIII. Appendixes",
+   "href": "limits.html",
+   "title": "K. PostgreSQL Limits"
+  },
+  {
+   "part": "VIII. Appendixes",
+   "href": "acronyms.html",
+   "title": "L. Acronyms"
+  },
+  {
+   "part": "VIII. Appendixes",
+   "href": "glossary.html",
+   "title": "M. Glossary"
+  },
+  {
+   "part": "VIII. Appendixes",
+   "href": "color.html",
+   "title": "N. Color Support"
+  },
+  {
+   "part": "VIII. Appendixes",
+   "href": "appendix-obsolete.html",
+   "title": "O. Obsolete or Renamed Features"
+  }
+ ]
+}

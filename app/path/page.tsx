@@ -1,0 +1,5 @@
+import type { Metadata } from 'next';
+import View from './view'; import { Hydrated } from '@/components/ui/misc'; import { Crawl } from '@/components/seo/Crawl';
+import { metaFor } from '@/lib/seo'; import { DOMAINS } from '@/content/curriculum'; import { LESSONS } from '@/content/lessons';
+export const metadata: Metadata = metaFor({ title: 'PostgreSQL Learning Roadmap', description: 'A prerequisite-ordered PostgreSQL roadmap: foundations, SQL, indexing, query optimization, transactions, MVCC, internals, operations and scaling.', path: '/path', keywords: ['PostgreSQL roadmap', 'PostgreSQL curriculum'] });
+export default function Path() { return <Hydrated fallback={<Crawl title="PostgreSQL Learning Roadmap" intro="Sixteen topics in dependency order. Each lesson builds on the ones before it." groups={DOMAINS.map(d => ({ heading: d.title, note: d.blurb, items: LESSONS.filter(l => l.domain === d.id).map(l => ({ href: `/learn/${l.id}`, title: l.title })) })).filter(g => g.items.length)} />}><View /></Hydrated>; }

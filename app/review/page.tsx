@@ -1,0 +1,32 @@
+'use client';
+import { BrainCircuit } from 'lucide-react';
+import { useMemo, useState } from 'react'; import Link from 'next/link';
+import { useProgress } from '@/stores/progress'; import { Hydrated, Page, Empty, Bar } from '@/components/ui/misc'; import { LESSON_BY_ID } from '@/content/lessons';
+import { dueReviews, upcomingReviews, weakConcepts } from '@/lib/learning/selectors'; import { effectiveScore, type Rating } from '@/lib/learning/mastery';
+import { QuizCard } from '@/components/learning/Quiz'; import { Challenge } from '@/components/learning/Challenge';
+type Item = { id: string; kind: 'quiz' | 'sql'; q?: number };
+function build(ids: string[], mastery: Record<string, { reps: number }>): Item[] { return ids.map(id => { const l = LESSON_BY_ID[id]; const sqlOk = l.challenge && l.challenge.solution && !l.challenge.checks; const reps = mastery[id]?.reps ?? 0;
+  if (sqlOk && reps % 2 === 1) return { id, kind: 'sql' } as Item; return { id, kind: 'quiz', q: reps % l.retention.length } as Item; }); }
+function Session({ items, onExit }: { items: Item[]; onExit: () => void }) {
+  const P = useProgress(); const [i, setI] = useState(0); const [res, setRes] = useState<boolean | null>(null); const [n, setN] = useState(0); const [good, setGood] = useState(0); const it = items[i];
+  if (!it) return <div className="card p-6 text-center"><h2 className="font-medium">Session complete</h2><p className="text-sm text-mute mt-1">{good}/{n} correct. Intervals were updated from your answers and ratings.</p><button className="btn btn-p mt-4" onClick={onExit}>Back to queue</button></div>;
+  const l = LESSON_BY_ID[it.id]; const diff = { beginner: 0.3, intermediate: 0.5, advanced: 0.7, expert: 0.9 }[l.difficulty];
+  const commit = (ok: boolean, rating?: Rating) => { P.evidence(it.id, { correct: ok, difficulty: diff, independent: true, kind: it.kind === 'sql' ? 'review-sql' : 'review-quiz', rating }); P.recordReview(ok); setN(x => x + 1); if (ok) setGood(x => x + 1); setRes(null); setI(x => x + 1); };
+  return <div className="space-y-3"><div className="flex items-center gap-3 text-xs text-mute"><span>{i + 1} / {items.length}</span><div className="flex-1"><Bar v={(i / items.length) * 100} /></div><span>{l.title}</span></div>
+    {it.kind === 'quiz' ? <QuizCard key={i} quiz={l.retention[it.q!]} dataset={l.dataset} onAnswer={ok => setRes(ok)} />
+      : <div key={i}><Challenge resetOnMount dataset={l.dataset} prompt={l.challenge!.prompt} starter={l.challenge!.starter} solution={l.challenge!.solution} ordered={l.challenge!.ordered} hints={[]} onResult={ok => { if (ok) setRes(true); }} /><button className="btn mt-2" onClick={() => commit(false)}>I give up (count as missed)</button></div>}
+    {res !== null && <div className="card p-3 flex items-center gap-2 flex-wrap"><span className="text-sm mr-2">{res ? 'How did it feel?' : 'Noted. It will come back sooner.'}</span>{res ? (['again', 'hard', 'good', 'easy'] as Rating[]).map(r => <button key={r} className="btn" onClick={() => commit(true, r)}>{r}</button>) : <button className="btn btn-p" onClick={() => commit(false)}>Next</button>}</div>}</div>;
+}
+function R() { const s = useProgress(); const [run, setRun] = useState<Item[] | null>(null); const due = dueReviews(s); const up = upcomingReviews(s); const weak = weakConcepts(s);
+  const done = Object.keys(s.lessons).filter(k => s.lessons[k].done); const strong = done.filter(id => effectiveScore(s.mastery[id]) >= 75);
+  const start = (ids: string[]) => setRun(build(ids.slice(0, 10), s.mastery as any)); const hist = s.log.filter(x => x.type === 'review').slice(-30); const acc = hist.length ? Math.round((hist.filter(h => h.ok).length / hist.length) * 100) : null;
+  if (run) return <Page title="Review session"><Session items={run} onExit={() => setRun(null)} /></Page>;
+  return <Page title="Mastery Review" icon={BrainCircuit} sub="Spaced repetition adapted from SM-2. Each review mixes questions and SQL tasks, and your correctness and rating set the next interval.">
+    {done.length === 0 ? <Empty title="Nothing to review yet" hint="Complete a lesson and its concepts are scheduled automatically." /> : <div className="grid md:grid-cols-3 gap-4">
+      <div className="md:col-span-2 space-y-4"><div className="card p-4"><div className="flex items-center"><div><div className="text-xs text-mute uppercase tracking-wide">Due now</div><div className="text-2xl font-semibold">{due.length}</div></div><button className="btn btn-p ml-auto" disabled={!due.length} onClick={() => start(due)}>Start review</button></div>{due.map(id => <div key={id} className="text-sm py-1 text-fg/90 flex gap-2"><span className="chip text-am">overdue</span>{LESSON_BY_ID[id].title}</div>)}{!due.length && <p className="text-sm text-mute mt-2">All caught up. Practice any concept below if you like.</p>}</div>
+        <div className="card p-4"><div className="text-sm font-medium mb-2">Upcoming</div>{up.length === 0 && <p className="text-xs text-mute">None scheduled.</p>}{up.slice(0, 8).map(u => <div key={u.id} className="flex justify-between text-sm py-1"><span>{LESSON_BY_ID[u.id].title}</span><span className="text-mute text-xs">{new Date(u.due).toLocaleDateString()}</span></div>)}</div>
+        <div className="card p-4"><div className="text-sm font-medium mb-2">Practice anyway</div><div className="flex gap-1 flex-wrap">{done.map(id => <button key={id} className="btn" onClick={() => start([id])}>{LESSON_BY_ID[id].title}</button>)}</div></div></div>
+      <div className="space-y-4"><div className="card p-4"><div className="text-xs text-mute uppercase tracking-wide">Recent accuracy</div><div className="text-2xl font-semibold">{acc === null ? '—' : acc + '%'}</div><div className="text-xs text-mute">last {hist.length} reviews</div></div>
+        <div className="card p-4"><div className="text-sm font-medium mb-2">Weak concepts</div>{weak.length ? weak.map(id => <button key={id} onClick={() => start([id])} className="block text-sm py-1 hover:text-am text-left">{LESSON_BY_ID[id]?.title} · {effectiveScore(s.mastery[id])}%</button>) : <p className="text-xs text-mute">None.</p>}</div>
+        <div className="card p-4"><div className="text-sm font-medium mb-2">Strong concepts</div>{strong.length ? strong.map(id => <Link key={id} href={`/learn/${id}`} className="block text-sm py-1 text-em">{LESSON_BY_ID[id].title}</Link>) : <p className="text-xs text-mute">Reach 75% mastery to see strong concepts.</p>}</div></div></div>}</Page>; }
+export default function Review() { return <Hydrated><R /></Hydrated>; }

@@ -1,0 +1,92 @@
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@tailwind base; @tailwind components; @tailwind utilities;
+
+/* ───────── OBSIDIAN ENGINE · design tokens ───────── */
+:root, [data-theme="dark"] {
+  /* color (rgb triplets so alpha utilities work) */
+  --bg: 12 14 16;        /* #0C0E10 */
+  --s1: 21 26 24;        /* #151A18 elevated surface */
+  --s2: 32 38 36;        /* #202624 secondary surface */
+  --line: 40 47 44;      /* subtle neutral-dark border */
+  --fg: 229 231 235;     /* #E5E7EB */
+  --mute: 156 163 175;   /* #9CA3AF */
+  --em: 16 185 129;      /* #10B981 primary accent */
+  --em-hi: 52 211 153;   /* #34D399 accent hover */
+  --vi: 167 139 250;     /* #A78BFA visualization / concept */
+  --am: 245 158 11;      /* #F59E0B warning / challenge */
+  --rd: 239 68 68;       /* errors, destructive only */
+  /* shape */
+  --r-sm: 4px; --r-md: 6px; --r-lg: 8px;
+  /* spacing scale */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+  /* motion */
+  --ease: cubic-bezier(.2,.7,.2,1); --dur-1: 120ms; --dur-2: 200ms; --dur-3: 320ms;
+  /* focus + elevation */
+  --acc: var(--em); --acc-hi: var(--em-hi); /* zone accent */
+  --ring: 0 0 0 2px rgb(var(--bg)), 0 0 0 4px rgb(var(--vi) / .8);
+  --elev-1: 0 1px 0 rgb(0 0 0 / .35);
+  --elev-pop: 0 12px 32px rgb(0 0 0 / .5), 0 0 0 1px rgb(var(--line));
+}
+[data-theme="light"] {
+  --bg: 247 248 247; --s1: 255 255 255; --s2: 238 241 239; --line: 218 223 220; --fg: 17 24 22; --mute: 90 99 95;
+  --em: 4 120 87; --em-hi: 5 150 105; --vi: 109 76 220; --am: 180 100 0; --rd: 200 30 30;
+  --elev-pop: 0 12px 32px rgb(0 0 0 / .12), 0 0 0 1px rgb(var(--line));
+}
+
+body { background: rgb(var(--bg)); color: rgb(var(--fg)); font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; font-feature-settings: 'cv11','ss01'; }
+* { border-color: rgb(var(--line)); }
+code, pre, kbd, .font-mono { font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace; }
+:focus-visible { outline: none; box-shadow: var(--ring); border-radius: var(--r-md); }
+::selection { background: rgb(var(--vi) / .3); }
+::-webkit-scrollbar { width: 10px; height: 10px } ::-webkit-scrollbar-thumb { background: rgb(var(--s2)); border-radius: 8px; border: 2px solid rgb(var(--bg)) }
+
+@layer components {
+  /* surfaces: flat by default, hairline border, no shadow */
+  .card { @apply bg-s1 border border-line rounded-lg; }
+  .surface { @apply bg-s1/60 border-y border-line; }
+  .btn { @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium border border-line bg-s2/70 text-fg hover:border-mute/50 hover:bg-s2 disabled:opacity-40 disabled:cursor-not-allowed; transition: background var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease), transform var(--dur-1) var(--ease); }
+  .btn:active:not(:disabled) { transform: translateY(0.5px); }
+  .btn-p { background: rgb(var(--acc)); border-color: rgb(var(--acc)); @apply text-bg; } .btn-p:hover:not(:disabled) { background: rgb(var(--acc-hi)); border-color: rgb(var(--acc-hi)); }
+  .chip { @apply inline-flex items-center px-2 py-0.5 rounded text-xs border border-line text-mute; }
+  .label { @apply text-[11px] font-medium uppercase tracking-[0.08em] text-mute; }
+  .rise { animation: rise var(--dur-3) var(--ease) both; }
+}
+/* ───────── theme zones ─────────
+   hud (default)     Obsidian HUD: emerald instrument panel, soft radii
+   tactical          Tactical Command: amber, square corners, mono labels, ruled structure
+   sandbox           Digital Sandbox: violet, rounded, dot-grid canvas */
+[data-zone] { --acc-top: var(--acc); }
+[data-zone="tactical"] { --acc: 245 158 11; --acc-hi: 251 191 36; --r-sm: 2px; --r-md: 3px; --r-lg: 4px; }
+[data-zone="tactical"] .label { font-family: 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .12em; font-size: 10.5px; }
+/* Problems zone (missions + arena): LeetCode-style neutral greys, orange accent */
+[data-zone="leet"] { --bg: 26 26 26; --s1: 40 40 40; --s2: 55 55 55; --line: 62 62 62; --fg: 239 241 246; --mute: 160 165 175; --acc: 255 161 22; --acc-hi: 255 184 77; --r-sm: 4px; --r-md: 6px; --r-lg: 8px; --lc-easy: 0 184 163; --lc-med: 255 192 30; --lc-hard: 255 55 95; }
+[data-theme="light"] [data-zone="leet"] { --bg: 240 240 240; --s1: 255 255 255; --s2: 238 238 238; --line: 224 224 224; --fg: 38 38 38; --mute: 100 100 100; --acc: 217 119 6; --acc-hi: 245 158 11; --lc-easy: 0 150 136; --lc-med: 194 130 0; --lc-hard: 220 38 70; }
+[data-zone="leet"].zone-surface { background: rgb(var(--bg)); }
+/* Tactical Command: ruled grid, ticked headers, square mono chips */
+[data-zone="tactical"] .page-head { border-bottom: 1px solid rgb(var(--line)); padding-bottom: 14px; position: relative; }
+[data-zone="tactical"] .page-head::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 56px; height: 2px; background: rgb(var(--acc)); }
+[data-zone="tactical"] .page-head h1 { text-transform: uppercase; letter-spacing: .08em; font-size: 15px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 500; }
+[data-zone="tactical"] .page-icon { border-radius: 2px; border-color: rgb(var(--acc) / .5); background: rgb(var(--acc) / .08); }
+[data-zone="tactical"] .chip { border-radius: 2px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+[data-zone="tactical"] .card { background: rgb(var(--s1) / .96); }
+/* Obsidian HUD: soft emerald glow from the top edge, hairline instrument panels */
+[data-zone="hud"].zone-surface { background-image: radial-gradient(ellipse 70% 220px at 50% 0, rgb(var(--em) / .07), transparent 70%); background-repeat: no-repeat; }
+[data-zone="hud"] .page-head { border-bottom: 1px solid rgb(var(--line)); padding-bottom: 14px; }
+[data-zone="hud"] .page-icon { background: rgb(var(--em) / .1); border-color: rgb(var(--em) / .3); }
+[data-zone="hud"] .card { box-shadow: inset 0 1px 0 rgb(255 255 255 / .03); }
+/* Digital Sandbox: rounded, playful-technical, violet tint */
+[data-zone="sandbox"] .page-head h1 { font-size: 22px; letter-spacing: -.01em; }
+[data-zone="sandbox"] .page-icon { border-radius: 12px; background: rgb(var(--acc) / .12); border-color: rgb(var(--acc) / .35); }
+[data-zone="sandbox"] .chip { border-radius: 999px; }
+[data-zone="tactical"] h1 { letter-spacing: .01em; }
+[data-zone="sandbox"] { --acc: 167 139 250; --acc-hi: 196 181 253; --r-sm: 6px; --r-md: 10px; --r-lg: 14px; }
+[data-zone="sandbox"].zone-surface { background-image: radial-gradient(rgb(var(--line)) 1px, transparent 1px); background-size: 24px 24px; background-attachment: local; }
+[data-zone="sandbox"] .card { background: rgb(var(--s1) / .92); }
+[data-zone="sandbox"] .btn-p { color: rgb(var(--bg)); }
+@keyframes rise { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+.cm-editor { background: transparent !important; font-size: 13.5px; } .cm-editor.cm-focused { outline: none !important; }
+.cm-gutters { background: transparent !important; border: none !important; }
+.prose-s p { @apply text-sm leading-relaxed text-fg/90 mb-3; }
+.prose-s code { @apply text-xs bg-s2 px-1 py-0.5 rounded; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }

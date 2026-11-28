@@ -1,0 +1,14 @@
+'use client';
+import { useProgress } from '@/stores/progress';
+import clsx from 'clsx';
+import { Inbox } from 'lucide-react';
+import type { ReactNode } from 'react';
+import type { LucideIcon } from 'lucide-react';
+export const Hydrated = ({ children, fallback }: { children: ReactNode; fallback?: ReactNode }) => { const h = useProgress(s => s.hydrated); return h ? <>{children}</> : fallback ? <>{fallback}</> : <div className="p-6 space-y-3 animate-pulse"><div className="h-8 w-64 bg-s2 rounded" /><div className="h-40 bg-s2 rounded" /><div className="h-40 bg-s2 rounded" /></div>; };
+export const Bar = ({ v, color = 'bg-em', h = 'h-1.5' }: { v: number; color?: string; h?: string }) => <div className={clsx('w-full bg-s2 rounded-full overflow-hidden', h)}><div className={clsx('h-full rounded-full transition-all', color)} style={{ width: `${Math.max(0, Math.min(100, v))}%` }} /></div>;
+export const Page = ({ title, sub, actions, icon: Icon, children }: { title: string; sub?: string; actions?: ReactNode; icon?: LucideIcon; children: ReactNode }) => <div className="max-w-7xl mx-auto px-5 sm:px-8 py-6 rise"><div className="page-head flex items-start justify-between gap-4 mb-6 flex-wrap"><div className="flex gap-3 items-start">{Icon && <div className="page-icon w-8 h-8 rounded-md bg-s2 grid place-items-center shrink-0 border border-line" style={{ color: 'rgb(var(--acc))' }}><Icon size={16} /></div>}<div><h1 className="text-xl font-semibold tracking-tight">{title}</h1>{sub && <p className="text-sm text-mute mt-1 max-w-2xl">{sub}</p>}</div></div>{actions}</div>{children}</div>;
+export const Empty = ({ title, hint }: { title: string; hint?: string }) => <div className="card p-8 text-center"><Inbox size={22} className="mx-auto mb-2 text-mute" /><div className="font-medium">{title}</div>{hint && <div className="text-sm text-mute mt-1">{hint}</div>}</div>;
+const DIFF: Record<string, string> = { beginner: 'text-em', intermediate: 'text-vi', advanced: 'text-am', expert: 'text-rd' };
+export const Diff = ({ d }: { d: string }) => <span className={clsx('chip gap-1.5', DIFF[d])}><span className="w-1.5 h-1.5 rounded-full bg-current" />{d}</span>;
+export const Stat = ({ label, value, sub }: { label: string; value: ReactNode; sub?: string }) => <div className="card p-4"><div className="text-xs text-mute uppercase tracking-wide">{label}</div><div className="text-2xl font-semibold mt-1">{value}</div>{sub && <div className="text-xs text-mute mt-0.5">{sub}</div>}</div>;
+export const Callout = ({ tone = 'vi', title, children }: { tone?: 'vi' | 'em' | 'am' | 'rd'; title?: string; children: ReactNode }) => { const c = { vi: 'border-vi/40 bg-vi/5', em: 'border-em/40 bg-em/5', am: 'border-am/40 bg-am/5', rd: 'border-rd/40 bg-rd/5' }[tone]; return <div className={clsx('rounded-lg border p-3 text-sm', c)}>{title && <div className="font-medium mb-1">{title}</div>}<div className="text-fg/85 leading-relaxed">{children}</div></div>; };

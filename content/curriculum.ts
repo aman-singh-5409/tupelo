@@ -1,0 +1,31 @@
+import type { Domain } from '@/lib/types';
+export const DOMAINS: Domain[] = [
+ { id: 'foundations', title: 'PostgreSQL Foundations', blurb: 'Servers, schemas, types and NULL.', after: [], level: 1 },
+ { id: 'sql-fundamentals', title: 'SQL Fundamentals', blurb: 'Select, filter, modify, branch.', after: ['foundations'], level: 2 },
+ { id: 'sql-mastery', title: 'SQL Mastery', blurb: 'Aggregates, joins, CTEs, windows, LATERAL.', after: ['sql-fundamentals'], level: 2 },
+ { id: 'design', title: 'Database Design', blurb: 'Constraints, normalisation, keys.', after: ['sql-fundamentals'], level: 3 },
+ { id: 'indexing', title: 'Indexing', blurb: 'B-trees, composite and partial indexes.', after: ['sql-mastery'], level: 4 },
+ { id: 'optimization', title: 'Query Optimization', blurb: 'EXPLAIN, statistics, pagination.', after: ['indexing'], level: 5 },
+ { id: 'transactions', title: 'Transactions', blurb: 'ACID, MVCC and visibility.', after: ['sql-fundamentals'], level: 6 },
+ { id: 'concurrency', title: 'Concurrency', blurb: 'Locks, isolation, queues.', after: ['transactions'], level: 6 },
+ { id: 'internals', title: 'PostgreSQL Internals', blurb: 'WAL, VACUUM, storage.', after: ['transactions'], level: 7 },
+ { id: 'json', title: 'JSON and JSONB', blurb: 'Semi-structured data.', after: ['sql-fundamentals'], level: 4 },
+ { id: 'advanced', title: 'Advanced Features', blurb: 'Views, triggers, generated columns.', after: ['sql-mastery'], level: 4 },
+ { id: 'security', title: 'Security', blurb: 'Roles, privileges, RLS.', after: ['design'], level: 8 },
+ { id: 'operations', title: 'Operations', blurb: 'Backups, PITR, monitoring.', after: ['internals'], level: 8 },
+ { id: 'scaling', title: 'Scaling and Reliability', blurb: 'Replication, pooling, HA.', after: ['operations'], level: 9 },
+ { id: 'appdev', title: 'Application Development', blurb: 'Idempotency, outbox, retries.', after: ['concurrency'], level: 9 },
+ { id: 'specialized', title: 'Specialized Capabilities', blurb: 'Full-text, trigram, extensions.', after: ['indexing'], level: 9 },
+];
+export const LEVELS = [
+ { n: 1, name: 'Database Explorer', xp: 0, need: [] as string[] },
+ { n: 2, name: 'SQL Practitioner', xp: 150, need: ['sql-fundamentals'] },
+ { n: 3, name: 'Database Designer', xp: 400, need: ['sql-mastery', 'design'] },
+ { n: 4, name: 'Query Engineer', xp: 700, need: ['sql-mastery'] },
+ { n: 5, name: 'Performance Investigator', xp: 1000, need: ['indexing', 'optimization'] },
+ { n: 6, name: 'Transaction Engineer', xp: 1400, need: ['transactions', 'concurrency'] },
+ { n: 7, name: 'PostgreSQL Internals Explorer', xp: 1900, need: ['internals'] },
+ { n: 8, name: 'Production Database Engineer', xp: 2500, need: ['operations', 'security'] },
+ { n: 9, name: 'PostgreSQL Specialist', xp: 3200, need: ['scaling', 'appdev'] },
+ { n: 10, name: 'PostgreSQL Master', xp: 4200, need: ['specialized', 'json', 'advanced'] },
+];

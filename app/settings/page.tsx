@@ -1,0 +1,14 @@
+'use client';
+import { Settings as SettingsIcon } from 'lucide-react';
+import Link from 'next/link'; import { useState } from 'react';
+import { useProgress } from '@/stores/progress'; import { Hydrated, Page, Callout } from '@/components/ui/misc'; import { engine } from '@/lib/database/pglite-engine';
+function S() { const s = useProgress(); const [confirm, setConfirm] = useState(false);
+  const exp = () => { const { hydrated, toast, ...data } = s as any; const keep = Object.fromEntries(Object.entries(data).filter(([, v]) => typeof v !== 'function')); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(keep, null, 2)], { type: 'application/json' })); a.download = 'pg-mastery-progress.json'; a.click(); };
+  return <Page title="Settings" icon={SettingsIcon}><div className="space-y-4 max-w-2xl">
+    <div className="card p-4 space-y-3"><h3 className="text-sm font-medium">Appearance</h3><div className="flex gap-2">{(['dark', 'light'] as const).map(t => <button key={t} className={`btn ${s.settings.theme === t ? 'border-em text-em' : ''}`} onClick={() => s.setSettings({ theme: t })}>{t}</button>)}</div>
+      <label className="text-sm block">Daily XP goal: {s.settings.dailyGoal}<input type="range" min={10} max={200} step={10} className="w-full" value={s.settings.dailyGoal} onChange={e => s.setSettings({ dailyGoal: +e.target.value })} /></label></div>
+    <div className="card p-4 space-y-2"><h3 className="text-sm font-medium">SQL engine</h3><p className="text-sm text-mute">{engine.kind}. All SQL runs locally in your browser. The engine is hidden behind a <code>DbEngine</code> interface (lib/database/engine.ts) so a real PostgreSQL server backend can replace it.</p>
+      <Callout tone="am" title="Limits of the browser engine">Single connection, no replication, no archiving, no server configuration or crash recovery. Lessons on those topics use simulations or catalog inspection and say so. Dataset state lives in memory and resets on reload; your progress persists in IndexedDB.</Callout></div>
+    <div className="card p-4 space-y-2"><h3 className="text-sm font-medium">Your data</h3><div className="flex gap-2 flex-wrap"><button className="btn" onClick={exp}>Export progress (JSON)</button><button className={`btn ${confirm ? 'border-rd text-rd' : ''}`} onClick={() => { if (!confirm) { setConfirm(true); return; } s.resetAll(); setConfirm(false); }}>{confirm ? 'Click again to erase all progress' : 'Reset all progress'}</button></div></div>
+    <div className="card p-4"><h3 className="text-sm font-medium mb-1">Curriculum</h3><Link className="underline text-sm" href="/audit">Curriculum audit against the PostgreSQL documentation →</Link></div></div></Page>; }
+export default function Settings() { return <Hydrated><S /></Hydrated>; }

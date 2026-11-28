@@ -1,0 +1,5 @@
+import type { Metadata } from 'next';
+import View from './view'; import { Hydrated } from '@/components/ui/misc'; import { Crawl } from '@/components/seo/Crawl';
+import { metaFor, firstSentence } from '@/lib/seo'; import { MISSIONS } from '@/content/missions';
+export const metadata: Metadata = metaFor({ title: 'PostgreSQL Engineering Missions', description: 'Realistic database incidents to investigate and fix against a real PostgreSQL engine: slow queries, duplicate payments, bloat, failed migrations, recovery.', path: '/missions', keywords: ['PostgreSQL practice problems', 'database troubleshooting'] });
+export default function Missions() { return <Hydrated fallback={<Crawl title="PostgreSQL Engineering Missions" intro="Investigate and fix realistic database problems. Every solution is checked against the actual database state and query plans." groups={[{ heading: 'Missions', items: MISSIONS.map(m => ({ href: `/missions/${m.id}`, title: m.title, desc: firstSentence(m.story) })) }]} />}><View /></Hydrated>; }

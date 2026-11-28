@@ -1,0 +1,5 @@
+import type { Metadata } from 'next';
+import View from './view'; import { Hydrated } from '@/components/ui/misc'; import { Crawl } from '@/components/seo/Crawl';
+import { metaFor, clip } from '@/lib/seo'; import { INSIGHTS } from '@/content/insights'; import { REFS } from '@/content/references';
+export const metadata: Metadata = metaFor({ title: 'PostgreSQL Insights & Reference', description: 'Practical PostgreSQL engineering insights and a concise reference: when to use an index, what MVCC costs, how VACUUM works, and common mistakes.', path: '/library', keywords: ['PostgreSQL reference', 'PostgreSQL best practices'] });
+export default function Library() { return <Hydrated fallback={<Crawl title="PostgreSQL Insights & Reference" intro="Short, practical notes from real engineering: why it matters, a minimal example, the pitfall and how to avoid it." groups={[{ heading: 'Reference', items: REFS.map(r => ({ href: '/library', title: r.title, desc: clip(r.def) })) }, { heading: 'Engineering insights', items: INSIGHTS.map(i => ({ href: '/library', title: i.title, desc: clip(i.why) })) }]} />}><View /></Hydrated>; }
